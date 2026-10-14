@@ -914,3 +914,122 @@ nav a:hover,
   font-weight: 600;
   margin: 0 0 14px;
 }
+
+.projects-section {
+  border-top: 1px solid var(--line);
+  padding: 56px 0 74px;
+  scroll-margin-top: 24px;
+}
+.projects-intro {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 0 0 32px;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.project-card {
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font: 12px var(--mono);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.project-meta > span:first-child {
+  color: var(--accent);
+}
+.project-card h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 24px 0 14px;
+}
+.project-summary,
+.project-detail-content p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+.project-tags li {
+  color: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: 12px var(--mono);
+  line-height: 1.5;
+}
+.project-details {
+  border-top: 1px solid var(--line);
+}
+.project-details summary {
+  padding: 18px 0 0;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.project-toggle {
+  float: right;
+  font-size: 20px;
+  line-height: 1;
+}
+.project-details[open] .project-toggle {
+  transform: rotate(45deg);
+}
+.project-detail-content {
+  padding-top: 20px;
+}
+.project-detail-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+.project-detail-content h4:first-child {
+  margin-top: 0;
+}
+@media (max-width: 1000px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 39px 0 48px;
+  }
+  .project-card {
+    padding: 22px;
+  }
+  .site-header {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .site-header nav {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
