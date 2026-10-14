@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../../utils/date';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateLabel = formatPostDate(post.data.pubDate);
+---
+
+<BaseLayout
+  type="article"
+  title={post.data.title}
+  description={post.data.description}
+>
+  <article class="article-page">
+    <a class="back-link" href="/blog/">
+      ← Voltar ao blog
+    </a>
+    <header class="article-header">
+      <p class="eyebrow">
+        {dateLabel}{' '}
+        {post.data.tags.length ? `· ${post.data.tags.join(' · ')}` : ''}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="article-deck">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

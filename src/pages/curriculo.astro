@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="Currículo">
+  <section class="page-heading">
+    <p class="eyebrow">TRAJETÓRIA PROFISSIONAL</p>
+    <h1>
+      Currículo<span class="accent-dot">.</span>
+    </h1>
+    <p>Um resumo da minha experiência, conhecimentos e formação.</p>
+    <a class="button button-dark" href={`mailto:${profile.email}`}>
+      Fale comigo <span>↗</span>
+    </a>
+  </section>
+  <section class="resume-section">
+    <div class="section-label">
+      <span>01</span> EXPERIÊNCIA
+    </div>
+    <div class="timeline">
+      {profile.experience.map((item, i) => (
+        <article class="timeline-item">
+          <span class="timeline-index">0{i + 1}</span>
+          <div>
+            <h2>{item.role}</h2>
+            <p class="timeline-company">
+              {item.company} <span>·</span> {item.period}
+            </p>
+            <p class="timeline-description">{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="resume-section">
+    <div class="section-label">
+      <span>02</span> CONHECIMENTOS
+    </div>
+    <div class="skills-wrap">
+      {profile.skills.map((skill) => (
+        <span class="skill-chip">{skill}</span>
+      ))}
+    </div>
+  </section>
+  <section class="resume-section education-row">
+    <div class="section-label">
+      <span>03</span> FORMAÇÃO
+    </div>
+    <div>
+      <h2>{profile.education}</h2>
+    </div>
+  </section>
+</BaseLayout>

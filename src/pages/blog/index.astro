@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPostDate } from '../../utils/date';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const dateLabel = formatPostDate;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Ideias, aprendizados e notas de percurso de Miqueias Penha."
+>
+  <section class="page-heading blog-heading">
+    <p class="eyebrow">CADERNO DE IDEIAS</p>
+    <h1>
+      Blog<span class="accent-dot">.</span>
+    </h1>
+    <p>Aprendizados, projetos e ideias que valem a pena registrar.</p>
+  </section>
+  <section class="blog-list">
+    {posts.length ? (
+      posts.map((post) => (
+        <a class="blog-card" href={`/blog/${post.id}/`}>
+          <div class="blog-card-meta">
+            <span>{dateLabel(post.data.pubDate)}</span>
+            <span>{post.data.tags.join(' · ')}</span>
+          </div>
+          <h2>
+            {post.data.title} <span>↗</span>
+          </h2>
+          <p>{post.data.description}</p>
+        </a>
+      ))
+    ) : (
+      <div class="empty-posts">
+        <span>✳</span>
+        <div>
+          <strong>Nenhum artigo publicado ainda.</strong>
+          <p>
+            Em breve, compartilho por aqui meus aprendizados e experiências com
+            desenvolvimento de software.
+          </p>
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
