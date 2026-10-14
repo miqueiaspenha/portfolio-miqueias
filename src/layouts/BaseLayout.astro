@@ -79,8 +79,13 @@ const pageTitle =
           <a href="/curriculo/">Currículo</a>
           <a href="/blog/">Blog</a>
         </nav>
-        <a class="header-contact" href={`mailto:${profile.email}`}>
-          Vamos conversar <span>↗</span>
+        <a
+          class="header-contact"
+          href={`mailto:${profile.email}`}
+          aria-label="Vamos conversar (abre seu aplicativo de e-mail)"
+          title="Abre seu aplicativo de e-mail"
+        >
+          Vamos conversar <span aria-hidden="true">↗</span>
         </a>
       </header>
       <main id="conteudo" tabindex="-1">
@@ -101,7 +106,16 @@ const pageTitle =
               {link.label}
             </a>
           ))}
-          <a href="/rss.xml">RSS</a>
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            type="application/rss+xml"
+            aria-label="RSS (abre em nova aba)"
+            title="RSS — abre em nova aba"
+          >
+            RSS <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <a href="#top">Voltar ao topo ↑</a>
       </footer>
