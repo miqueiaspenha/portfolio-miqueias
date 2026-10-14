@@ -1033,3 +1033,14 @@ nav a:hover,
     gap: 16px;
   }
 }
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.page-heading .resume-actions .button {
+  margin-top: 0;
+}

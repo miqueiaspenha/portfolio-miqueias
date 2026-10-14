@@ -10,9 +10,18 @@ import { profile } from '../data/profile';
       Currículo<span class="accent-dot">.</span>
     </h1>
     <p>Um resumo da minha experiência, conhecimentos e formação.</p>
-    <a class="button button-dark" href={`mailto:${profile.email}`}>
-      Fale comigo <span>↗</span>
-    </a>
+    <div class="resume-actions">
+      <a
+        class="button button-dark"
+        href="/curriculo-miqueias-penha.pdf"
+        download="Curriculo_Miqueias_Penha.pdf"
+      >
+        Baixar currículo em PDF <span aria-hidden="true">↓</span>
+      </a>
+      <a class="text-link" href={`mailto:${profile.email}`}>
+        Fale comigo <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
   <section class="resume-section">
     <div class="section-label">

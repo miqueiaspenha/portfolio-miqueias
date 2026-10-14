@@ -124,3 +124,17 @@ Defina `draft: true` para manter um rascunho fora do site publicado. O feed RSS 
 ## Atualizar os estudos de caso
 
 Edite `src/data/projects.ts` para atualizar os resumos, contexto, contribuição e tecnologias. O campo `outcome` é opcional: use apenas quando houver um resultado confirmado. Os casos aparecem na seção Projetos da página inicial. Não inclua dados internos, código proprietário ou métricas sem comprovação.
+
+## Currículo para download
+
+A página Currículo oferece `public/curriculo-miqueias-penha.pdf`, uma versão pública sem telefone, endereço completo ou dados pessoais adicionais. O PDF inclui links profissionais clicáveis.
+
+Depois de atualizar `src/data/profile.ts`, gere novamente o PDF antes de publicar:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install reportlab
+.venv/bin/python scripts/generate_resume.py
+```
+
+O PDF gerado fica versionado no repositório; Python não é necessário para o build Docker.
