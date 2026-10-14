@@ -892,3 +892,25 @@ nav a:hover,
 .blog-card:hover {
   background: var(--surface);
 }
+
+.timeline-highlights {
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.timeline-highlights li + li {
+  margin-top: 10px;
+}
+.skill-groups {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+.skill-group h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}

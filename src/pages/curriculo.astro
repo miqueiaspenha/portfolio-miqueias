@@ -27,7 +27,11 @@ import { profile } from '../data/profile';
             <p class="timeline-company">
               {item.company} <span>·</span> {item.period}
             </p>
-            <p class="timeline-description">{item.description}</p>
+            <ul class="timeline-highlights">
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
           </div>
         </article>
       ))}
@@ -37,9 +41,16 @@ import { profile } from '../data/profile';
     <div class="section-label">
       <span>02</span> CONHECIMENTOS
     </div>
-    <div class="skills-wrap">
-      {profile.skills.map((skill) => (
-        <span class="skill-chip">{skill}</span>
+    <div class="skill-groups">
+      {profile.skillGroups.map((group) => (
+        <div class="skill-group">
+          <h2>{group.title}</h2>
+          <div class="skills-wrap">
+            {group.skills.map((skill) => (
+              <span class="skill-chip">{skill}</span>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </section>
@@ -49,6 +60,19 @@ import { profile } from '../data/profile';
     </div>
     <div>
       <h2>{profile.education}</h2>
+    </div>
+  </section>
+  <section class="resume-section" aria-labelledby="idiomas-heading">
+    <div class="section-label" id="idiomas-heading">
+      <span>04</span> IDIOMAS
+    </div>
+    <div class="skill-groups">
+      {profile.languages.map((language) => (
+        <div class="skill-group">
+          <h2>{language.name}</h2>
+          <p class="timeline-description">{language.description}</p>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>
