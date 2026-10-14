@@ -138,3 +138,11 @@ python3 -m venv .venv
 ```
 
 O PDF gerado fica versionado no repositório; Python não é necessário para o build Docker.
+
+## Imagem de compartilhamento
+
+`public/images/compartilhamento.png` é a imagem padrão de todas as páginas, configurada em `src/layouts/BaseLayout.astro` para Open Graph e Twitter Cards. O endereço é absoluto e usa o domínio de `astro.config.mjs`. A imagem tem 1732 × 908 pixels.
+
+Gerada com a ferramenta integrada imagegen. Prompt utilizado:
+
+> Use case: ads-marketing. Create a polished Portuguese developer portfolio social sharing image, wide landscape 1.91:1 aspect ratio ideally 1200x630. Flat graphic design matching an existing dark portfolio: solid graphite #111518 backdrop, off-white #edf2ef type, mint green #6dd6a7 accents. Generous margins. Left two thirds: small mint MP. monogram, very large clearly readable name 'Miqueias Penha', subtitle exactly 'Desenvolvedor .NET', small footer exactly 'miqueiaspenha.dev'. Right third: elegant abstract layered dark code cards with simple mint code strokes, thin elliptical orbital outlines, subtle restrained green glow. Typography crisp contemporary sans serif, sophisticated minimal editorial layout. Only the specified four text strings, no extra text, no photo, no devices, no watermark. This is the final sharing card, not a mockup or screenshot.
