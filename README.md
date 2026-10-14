@@ -35,20 +35,65 @@ O sitemap fica em `/sitemap-index.xml`. Canonical e metadados de compartilhament
 
 ## Publicar no VPS com Portainer
 
-1. Ajuste `src/data/profile.ts` e o domínio em `astro.config.mjs`.
-2. Envie o projeto ao VPS (ou ao repositório Git usado pelo Portainer).
-3. Em um ambiente Docker Standalone, use o Compose em uma pasta com o código e o Dockerfile disponíveis. No Portainer, confirme que o método escolhido permite construir a imagem; para stacks em Swarm, publique a imagem em um registry e use `image:` no lugar de `build:`.
-4. O Compose publica o container em `127.0.0.1:8084`. No Nginx do host, encaminhe o subdomínio escolhido para `http://127.0.0.1:8084` e emita o certificado TLS.
+O ambiente de produção usa Docker Standalone e Nginx no host. O container fica acessível apenas em `127.0.0.1:8084`.
 
-Para testar a publicação localmente:
+### Construir a imagem no VPS
+
+Use um acesso GitHub autorizado ao repositório privado (por exemplo, uma chave SSH cadastrada). Não coloque tokens no endereço do repositório.
 
 ```bash
-docker compose up --build -d
+git clone git@github.com:miqueiaspenha/portfolio-miqueias.git
+cd portfolio-miqueias
+docker build -t portfolio-miqueias:local .
 ```
 
-Abra `http://127.0.0.1:8084`. Após alterar conteúdo ou código, repita o comando para reconstruir a imagem.
+### Criar a stack no Portainer
 
-O container compila o conteúdo durante o build da imagem e serve apenas os arquivos estáticos. Não há banco de dados nem serviço Node ativo em produção.
+No ambiente Docker do mesmo VPS, abra **Stacks → Add stack**, use o nome `portfolio-miqueias` e selecione **Web editor**. Cole o conteúdo de `docker-compose.portainer.yml` e publique a stack. A imagem deve ter sido construída nesse mesmo Docker Engine. Mantenha desativada a opção de baixar novamente a imagem, pois ela é local.
+
+Antes, confirme que a porta 8084 e o nome do container estão livres. Não execute também `docker compose up` para o mesmo projeto: escolha a stack gerenciada pelo Portainer.
+
+Teste no VPS:
+
+```bash
+curl -I http://127.0.0.1:8084/
+```
+
+### Encaminhar o domínio no Nginx
+
+Aponte o DNS de `miqueiaspenha.dev` para o VPS. O arquivo `deploy/nginx-site.conf` contém o proxy HTTP inicial. Se já existir um bloco para esse domínio, ajuste-o em vez de criar outro.
+
+Em instalações com `sites-available` e `sites-enabled`, e sem configuração anterior para o domínio:
+
+```bash
+sudo cp deploy/nginx-site.conf /etc/nginx/sites-available/portfolio-miqueias
+sudo ln -s /etc/nginx/sites-available/portfolio-miqueias /etc/nginx/sites-enabled/portfolio-miqueias
+sudo nginx -t
+```
+
+Somente se o teste passar, recarregue o Nginx:
+
+```bash
+sudo systemctl reload nginx
+```
+
+Configure HTTPS pelo procedimento que você já usa no servidor. Se usa Certbot com o plugin Nginx, execute após o DNS e o proxy HTTP funcionarem:
+
+```bash
+sudo certbot --nginx -d miqueiaspenha.dev
+```
+
+### Atualizar o site
+
+```bash
+cd portfolio-miqueias
+git pull --ff-only
+docker build -t portfolio-miqueias:local .
+```
+
+No Portainer, atualize/reimplante a stack para recriar o container usando a imagem local atualizada, sem baixar a imagem de um registry.
+
+O container serve apenas os arquivos estáticos. Não há banco de dados nem serviço Node ativo em produção. `docker-compose.yml` continua disponível para execução direta com `docker compose up --build -d`, caso você escolha administrar fora do Portainer.
 
 ## Escrever um artigo
 
