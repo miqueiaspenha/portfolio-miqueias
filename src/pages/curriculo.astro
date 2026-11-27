@@ -35,6 +35,11 @@ import { profile } from '../data/profile';
             <h2>{item.role}</h2>
             <p class="timeline-company">
               {item.company} <span>·</span> {item.period}
+              {item.location && (
+                <>
+                  {' '}<span>·</span> {item.location}
+                </>
+              )}
             </p>
             <ul class="timeline-highlights">
               {item.highlights.map((highlight) => (

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 profile = json.loads(subprocess.check_output([
     'node', '--experimental-strip-types', '--input-type=module', '-e',
     "import { profile } from './src/data/profile.ts'; process.stdout.write(JSON.stringify(profile));",
-], cwd=ROOT, text=True))
+], cwd=ROOT, encoding='utf-8'))
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name='ResumeText', fontName='Helvetica', fontSize=10,
                           leading=14, spaceAfter=6))
@@ -41,11 +41,14 @@ paragraph('Resumo profissional', 'ResumeHeading')
 paragraph(profile['intro'])
 paragraph('Experiência profissional', 'ResumeHeading')
 for index, item in enumerate(profile['experience']):
-    if index == 2:
+    if index == 3:
         story.append(PageBreak())
         paragraph('Experiência profissional — continuação', 'ResumeHeading')
     paragraph(f"{item['company']} | {item['role']}", 'ResumeJob')
-    paragraph(item['period'], 'ResumeJob')
+    job_details = [item['period']]
+    if item.get('location'):
+        job_details.append(item['location'])
+    paragraph(' | '.join(job_details), 'ResumeJob')
     for highlight in item['highlights']:
         paragraph('• ' + highlight)
     story.append(Spacer(1, 6))

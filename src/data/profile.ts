@@ -3,7 +3,7 @@ export const profile = {
   role: 'Desenvolvedor de software .NET',
   location: 'Caucaia, Ceará, Brasil',
   intro:
-    'Desenvolvedor de software com mais de 14 anos de experiência em aplicações web e desktop, integração de sistemas e liderança técnica. Atuo com C#/.NET, Python, PHP e bancos de dados relacionais. Atualmente desenvolvo soluções de microcrédito na Camed Microcrédito, alocado no Banco do Nordeste.',
+    'Desenvolvedor de software com mais de 14 anos de experiência em aplicações web e desktop, integração de sistemas e liderança técnica. Atuo como Desenvolvedor .NET Pleno na Basis Tecnologia da Informação S.A., alocado no Banco do Nordeste, onde desenvolvo e mantenho soluções com C# e .NET. Também tenho experiência com Python, PHP e bancos de dados relacionais.',
   email: 'miqueiaspenha@gmail.com',
   links: [
     {
@@ -68,9 +68,19 @@ export const profile = {
   ],
   experience: [
     {
+      role: 'Desenvolvedor .NET Pleno',
+      company: 'Basis Tecnologia da Informação S.A. · Alocado no Banco do Nordeste',
+      period: 'Novembro/2026 — atual',
+      location: 'Fortaleza, Ceará, Brasil',
+      highlights: [
+        'Desenvolvimento e manutenção de soluções de software utilizando C# e o ecossistema .NET.',
+      ],
+    },
+    {
       role: 'Desenvolvedor .NET',
       company: 'Camed Microcrédito · Alocado no Banco do Nordeste',
-      period: 'Agosto/2025 — atual',
+      period: 'Agosto/2025 — novembro/2026',
+      location: 'Fortaleza, Ceará, Brasil',
       highlights: [
         'Desenvolvimento e manutenção de cargas de dados e APIs REST para agentes de microcrédito, apoiando o uso de tablets em operações offline.',
         'Atuação em aplicação ASP.NET MVC para validação e submissão de propostas de crédito e desenvolvimento de API de agenda com processamento assíncrono.',
