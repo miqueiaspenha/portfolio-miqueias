@@ -1,11 +1,11 @@
 # Site pessoal — Miqueias Penha
 
-Site estático com currículo e blog, feito em Astro. Os artigos ficam em Markdown e o resultado final é servido pelo Nginx dentro de um container.
+Site estático com currículo e blog, feito em Astro. Os artigos ficam em Markdown e o resultado final é publicado no GitHub Pages.
 
 ## Requisitos
 
 - Node.js 22.12 ou superior.
-- Docker e Docker Compose para executar a versão de produção.
+- Docker e Docker Compose são opcionais, para servir o site em um container (`docker compose up --build -d`).
 
 ## Rodar localmente
 
@@ -33,67 +33,18 @@ O diretório pronto para publicação é `dist/`. Use `npm run preview` para rev
 
 O sitemap fica em `/sitemap-index.xml`. Canonical e metadados de compartilhamento usam o domínio definido em `astro.config.mjs`.
 
-## Publicar no VPS com Portainer
+## Publicar no GitHub Pages
 
-O ambiente de produção usa Docker Standalone e Nginx no host. O container fica acessível apenas em `127.0.0.1:8084`.
+Cada push na `main` gera e publica o site pelo workflow `.github/workflows/deploy.yml`. Também é possível publicar manualmente pela aba **Actions**.
 
-### Construir a imagem no VPS
+Configuração feita uma única vez no repositório, em **Settings → Pages**:
 
-Use um acesso GitHub autorizado ao repositório privado (por exemplo, uma chave SSH cadastrada). Não coloque tokens no endereço do repositório.
+1. Em **Source**, selecione **GitHub Actions**.
+2. Em **Custom domain**, informe `miqueiaspenha.dev`. Não é necessário arquivo `CNAME`.
+3. No DNS, aponte os registros `A` do domínio raiz para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`, e o `CNAME` de `www` para `miqueiaspenha.github.io`.
+4. Ative **Enforce HTTPS** quando a opção ficar disponível.
 
-```bash
-git clone git@github.com:miqueiaspenha/portfolio-miqueias.git
-cd portfolio-miqueias
-docker build -t portfolio-miqueias:local .
-```
-
-### Criar a stack no Portainer
-
-No ambiente Docker do mesmo VPS, abra **Stacks → Add stack**, use o nome `portfolio-miqueias` e selecione **Web editor**. Cole o conteúdo de `docker-compose.portainer.yml` e publique a stack. A imagem deve ter sido construída nesse mesmo Docker Engine. Mantenha desativada a opção de baixar novamente a imagem, pois ela é local.
-
-Antes, confirme que a porta 8084 e o nome do container estão livres. Não execute também `docker compose up` para o mesmo projeto: escolha a stack gerenciada pelo Portainer.
-
-Teste no VPS:
-
-```bash
-curl -I http://127.0.0.1:8084/
-```
-
-### Encaminhar o domínio no Nginx
-
-Aponte o DNS de `miqueiaspenha.dev` para o VPS. O arquivo `deploy/nginx-site.conf` contém o proxy HTTP inicial. Se já existir um bloco para esse domínio, ajuste-o em vez de criar outro.
-
-Em instalações com `sites-available` e `sites-enabled`, e sem configuração anterior para o domínio:
-
-```bash
-sudo cp deploy/nginx-site.conf /etc/nginx/sites-available/portfolio-miqueias
-sudo ln -s /etc/nginx/sites-available/portfolio-miqueias /etc/nginx/sites-enabled/portfolio-miqueias
-sudo nginx -t
-```
-
-Somente se o teste passar, recarregue o Nginx:
-
-```bash
-sudo systemctl reload nginx
-```
-
-Configure HTTPS pelo procedimento que você já usa no servidor. Se usa Certbot com o plugin Nginx, execute após o DNS e o proxy HTTP funcionarem:
-
-```bash
-sudo certbot --nginx -d miqueiaspenha.dev
-```
-
-### Atualizar o site
-
-```bash
-cd portfolio-miqueias
-git pull --ff-only
-docker build -t portfolio-miqueias:local .
-```
-
-No Portainer, atualize/reimplante a stack para recriar o container usando a imagem local atualizada, sem baixar a imagem de um registry.
-
-O container serve apenas os arquivos estáticos. Não há banco de dados nem serviço Node ativo em produção. `docker-compose.yml` continua disponível para execução direta com `docker compose up --build -d`, caso você escolha administrar fora do Portainer.
+No plano gratuito do GitHub, o repositório precisa ser público.
 
 ## Escrever um artigo
 
